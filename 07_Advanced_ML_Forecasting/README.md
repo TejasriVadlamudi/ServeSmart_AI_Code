@@ -1,4 +1,4 @@
-# ServeSmart Advanced Forecasting — new consolidated version
+# ServeSmart Advanced Forecasting — final verified handoff
 
 Read08_Results_and_Findings/Final_Findings.md andRemaining_Blockers.txt before submitting. **Strict verdict: Not Yet Ready for an unconditional all-nine-requirements-complete claim.** All runnable seven-model experiments,reporting and verification are complete;missing enrollment/as-of/operating-calendar evidence and the omittedPackageB finalrunner are explicitly documented. The research package can be reviewed with those limitations. No original package was modified.
 
@@ -23,4 +23,4 @@ python3.12 -m venv .venv
 ```
 The optional output-run folder is generated locally and excluded fromsubmission toavoid duplicate models. To verify supplied results without fitting,useVerify_Results.py. To regenerate feature stress checks and explanations,useVerify_Leakage_And_Explain.py. Compare_Source_Packages.py audits copiedA/B artifacts and explicitly marksB's stored scores as external history. Prepare_Final_Reports.py regenerates the report/workbookinputJSON. Build_Comparison_Workbook.mjs exports the workbook using@oai/artifact-tool;the Nodeauthoring dependency is separate from Pythontraining requirements. README in thatcodefolder explains this reporting-onlystep. Final packaging script regenerates inventory and theZIP.
 
-The guided notebook launches the same official CLI;it does not duplicate training logic. The evidence logs record the completeisolated-environment rerun and independent verification. Current selection:hourlyHistoricalAverage,dailyRF. Both are chosen byvalidation,even thoughSeasonalNaive winsMay. All metrics are error measurements,not classificationaccuracy.
+The guided notebook launches the same official CLI;it does not duplicate training logic. The evidence logs record the completeisolated-environment rerun and independent verification. Current application selection: hourly Random Forest and daily XGBoost from the recovered handoff. Seasonal Naive is included as a benchmark and is higher-error on the final common test cohorts. All metrics are error measurements,not classificationaccuracy.

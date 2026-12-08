@@ -290,8 +290,10 @@ def answer_manager_query(query: str, sales: pd.DataFrame) -> pd.DataFrame:
     result = sales.copy()
     text = query.lower().strip()
     if "peak" in text and "hour" in text:
-        if "panda" in text:
+        if "panda" in text and "Location" in result:
             result = result[result["Location"].astype(str).str.lower().str.contains("panda")]
+        if "Hour" not in result or "Quantity" not in result or result.empty:
+            return pd.DataFrame()
         peak = result.groupby("Hour", as_index=False)["Quantity"].sum().sort_values("Quantity", ascending=False).head(5)
         return peak.rename(columns={"Hour": "Hour of day", "Quantity": "Units sold"})
     hours = re.findall(r"\b([0-2]?\d)\s*(?:a\.m\.?|am|p\.m\.?|pm)\b", text)
@@ -309,7 +311,7 @@ def answer_manager_query(query: str, sales: pd.DataFrame) -> pd.DataFrame:
         if str(location).lower() in text:
             result = result[result["Location"].eq(location)]
             break
-    item_matches = [item for item in sales["Item"].dropna().astype(str).unique() if item.lower() in text]
+    item_matches = [item for item in sales["Item"].dropna().astype(str).unique() if item.lower() in text] if "Item" in sales else []
     if item_matches:
         result = result[result["Item"].isin(item_matches)]
     return result

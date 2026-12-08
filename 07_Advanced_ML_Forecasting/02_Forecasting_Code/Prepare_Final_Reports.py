@@ -1,4 +1,9 @@
-"""Create current findings/checklist/workbook inputs from verified run outputs."""
+"""Create the legacy research-run findings/checklist/workbook inputs.
+
+This generator is retained for audit history. It is not the final application
+handoff; use the attached final report and docs/project_documentation/
+final_model_comparison.csv for the synchronized submission values.
+"""
 from pathlib import Path
 from zipfile import ZipFile
 import json,io,subprocess,sys,hashlib

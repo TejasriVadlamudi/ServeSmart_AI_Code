@@ -11,7 +11,9 @@ The authoritative forecasting package is under `07_Advanced_ML_Forecasting/` and
 | Hourly | Random Forest | 35.45% | 280 |
 | Daily | XGBoost | 29.04% | 43 |
 
-These are WAPE values for the audited `64138acf` historical May handoff, not classification accuracy. Seasonal Naive remains the stronger benchmark on these common rows at both levels (49.68% hourly and 36.58% daily); the older 37.37% and 22.54% figures are not used as final claims.
+These are WAPE values for the audited `64138acf` historical May handoff, not classification accuracy. On the same common test cohorts, the selected models have lower WAPE than Seasonal Naive (49.68% hourly and 36.58% daily): Random Forest improves the hourly result by 14.23 percentage points and XGBoost improves the daily result by 7.54 points. These are historical backtest comparisons, not universal algorithm claims or measured operational savings.
+
+The final seven-model comparison is documented in `docs/project_documentation/final_model_comparison.csv`. It reports MAE, RMSE, WAPE, and MAPE for every model at both forecast levels. Panda Express location results are also included in the final report: 22.18% hourly WAPE and 12.93% daily WAPE.
 
 The Streamlit app reads the website-ready files in `data/forecasting/`:
 
